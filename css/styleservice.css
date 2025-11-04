@@ -1,0 +1,289 @@
+
+.container {
+  width: 85%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* === ВСТУП === */
+.intro-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, #f3e9ff, #ffffff);
+  padding: 40px;
+}
+
+.intro-section h1 {
+  font-size: 42px;
+  color: #6a0dad;
+  margin-bottom: 20px;
+}
+.intro-section p {
+  font-size: 20px;
+  line-height: 1.6;
+}
+.intro-section .btn {
+  margin-top: 20px;
+}
+
+/* === СЕКЦІЇ ПОСЛУГ === */
+.service-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.service-section.alt {
+  background: #f7f0ff;
+}
+
+.service-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.service-content.reverse {
+  flex-direction: row-reverse;
+}
+
+.service-image {
+  flex: 1 1 50%;
+  height: 80vh;
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.6s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.service-image:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 35px rgba(106, 13, 173, 0.3);
+}
+
+.service-text {
+  flex: 1 1 45%;
+}
+.service-text h2 {
+  color: #6a0dad;
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+.service-text p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+/* === КНОПКИ === */
+.btn {
+  display: inline-block;
+  background: #6a0dad;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+.btn:hover {
+  background: #00ff7f;
+  color: #222;
+  transform: translateY(-3px);
+}
+
+.small-btn {
+  padding: 10px 22px;
+  font-size: 16px;
+}
+
+/* === ЗАВЕРШЕННЯ === */
+.outro-section {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffffff, #f3e9ff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.outro-section .container {
+  text-align: center;          /* вирівнює весь текст */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.outro-section h2 {
+  color: #6a0dad;
+  font-size: 38px;
+  margin-bottom: 20px;
+}
+.outro-section p {
+  font-size: 20px;
+  max-width: 700px;
+}
+
+/* === АДАПТИВ === */
+@media (max-width: 900px) {
+  .service-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .service-image {
+    width: 100%;
+    height: 60vh;
+  }
+  .service-text {
+    text-align: center;
+  }
+  .service-text h2 {
+    font-size: 28px;
+  }
+}
+
+
+
+
+/* === МОДАЛЬНЕ ВІКНО === */
+/* === МОДАЛЬНЕ ВІКНО === */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.8);
+  z-index: 9999;
+}
+
+.modal.visible {
+  display: flex;
+}
+
+/* Контейнер (завжди один розмір) */
+.modal-inner {
+  position: relative;
+  background: #fff;
+  width: 80vw;            /* 80% ширини вікна */
+  height: 80vh;           /* 80% висоти вікна */
+  max-width: 1000px;      /* обмеження для великих екранів */
+  max-height: 700px;      /* обмеження для великих екранів */
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 30px rgba(0,0,0,0.3);
+}
+
+/* Саме зображення */
+.modal-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* або contain — залежно від твоєї задачі */
+  display: block;
+}
+
+/* Кнопка закриття */
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 28px;
+  color: #333;
+  background: rgba(255,255,255,0.8);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.modal-close:hover {
+  background: #6a0dad;
+  color: #fff;
+}
+
+/* Стрілки */
+.modal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(106,13,173,0.8);
+  color: #fff;
+  border: none;
+  font-size: 36px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.modal-nav:hover {
+  background: #00ff7f;
+  color: #111;
+}
+.modal-nav.prev { left: 15px; }
+.modal-nav.next { right: 15px; }
+
+/* Кружечки */
+.modal-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+.modal-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.6);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.modal-dot.active {
+  background: #00ff7f;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Появления текста    додай у кінець */
+/* === Анімація плавної появи === */
+.fade-element {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.fade-element.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

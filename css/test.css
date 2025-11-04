@@ -1,0 +1,63 @@
+/* Кнопка “Детальніше” в стиле прошлых */
+.btn-details {
+  background: #6a0dad;
+  color: #00ff7f;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-details:hover {
+  background: #9158e2;
+  color: #ffa500;
+  box-shadow: 0 5px 15px rgba(145, 88, 226, 0.4);
+}
+
+/* Кнопка */
+.welcome-btn {
+  display: inline-block;
+  margin-top: 25px;
+  background: #6a0dad;             /* фиолетовая кнопка */
+  color: #00ff7f;                  /* зелёный текст */
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 14px 40px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+/* При наведении */
+.welcome-btn:hover {
+  background: #9158e2;             /* светлее при наведении */
+  color: #ffa500;                  /* оранжевый текст */
+  transform: translateY(-2px);     /* лёгкое приподнятие */
+}
+
+/* === КНОПКА "БАГАТО ІНШИХ ПОСЛУГ" === */
+.more-services {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.btn-large {
+  font-size: 18px;
+  padding: 14px 40px;
+  border-radius: 40px;
+  background: linear-gradient(90deg, #6a0dad, #9a4de3);
+  color: #00ff7f;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(106, 13, 173, 0.25);
+  transition: all 0.3s ease;
+}
+
+.btn-large:hover {
+  background: linear-gradient(90deg, #9a4de3, #6a0dad);
+  color: #ffa500;
+  transform: scale(1.07);
+  box-shadow: 0 10px 25px rgba(106, 13, 173, 0.4);
+}

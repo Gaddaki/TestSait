@@ -1,0 +1,283 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: #f7f3ff;
+  overflow-x: hidden; /* предотвращает горизонтальный скролл */
+  font-family: 'Philosopher', sans-serif;
+}
+
+
+/* Линия раздела hr */
+.section-line {
+  width: 80%;
+  margin: 0 auto;
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(106,13,173,0.2), rgba(106,13,173,0.8), rgba(106,13,173,0.2));
+  border-radius: 5px;
+}
+/* Линия раздела hr */
+
+
+
+
+
+
+
+
+/* === ШАПКА!!!!!!!!!!!!!!!!!!!! === */
+/* Шапка сайта (верхнее фиксированное меню) */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #6a0dad;          /* постоянный фиолетовый фон */
+  color: white;
+  z-index: 9999;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+  padding: 15px 0;
+}
+
+
+
+/* Контейнер для выравнивания содержимого внутри шапки */
+.site-header .container {
+  max-width: 1300px;            /* ограничиваем максимальную ширину */
+  margin: 0 auto;               /* центрируем контейнер */
+  display: flex;                /* выравниваем элементы в строку */
+  justify-content: center;      /* размещаем меню по центру */
+  align-items: center;          /* выравниваем по вертикали */
+}
+
+/* === ГЛАВНОЕ МЕНЮ === */
+
+/* Список пунктов меню (верхний уровень) */
+.main-nav ul {
+
+  list-style: none;             /* убираем стандартные маркеры */
+  margin: 0;                    /* убираем внешние отступы */
+  padding: 0;                   /* убираем внутренние отступы */
+  display: flex;                /* делаем горизонтальное меню */
+  gap: 35px;                    /* расстояние между пунктами */
+}
+
+/* Каждый пункт меню (li) */
+.main-nav li {
+
+  position: relative;           /* нужно для позиционирования подменю */
+}
+
+/* Ссылки верхнего уровня (основные пункты меню) */
+.main-nav > ul > li > a {
+  display: inline-block;        /* делает ссылку блочным элементом */
+  color: #00ff7f;               /* зелёный цвет текста */
+  text-decoration: none;        /* убираем подчёркивание */
+  font-size: 18px;              /* размер шрифта */
+  padding: 8px 16px;            /* внутренние отступы для кнопки */
+  border-radius: 15px;           /* скруглённые углы */
+  background: rgba(0,0,0,0.5);  /* тёмный прозрачный фон */
+  transition: all 0.25s ease;   /* плавный переход при наведении */
+  font-size: 20px;
+  font-weight: 600; /* чуть жирнее — для выразительности */
+
+}
+
+/* При наведении на пункт меню */
+.main-nav > ul > li > a:hover {
+  color: #00ff7f;               /* меняем текст на оранжевый */
+  background: rgba(255,255,255,0.1); /* лёгкая подсветка фоном */
+}
+
+/* === ВЫПАДАЮЩЕЕ МЕНЮ (подменю) === */
+
+.main-nav li ul {
+  position: absolute;           /* выпадает поверх контента */
+  top: calc(100% + 3px);        /* чуть ниже основного пункта */
+  left: 50%;                    /* центрируем относительно родителя */
+  transform: translateX(-50%) translateY(8px); /* смещаем вниз */
+  background: rgba(0,0,0,0);  /* полупрозрачный тёмный фон */
+  border-radius: 15px;          /* скругляем углы блока подменю */
+  padding: 5px 0;               /* отступы внутри блока */
+  min-width: 180px;             /* минимальная ширина меню */
+  opacity: 0;                   /* изначально скрыто */
+  visibility: hidden;           /* убираем из потока для кликов */
+  pointer-events: none;         /* клики не проходят по скрытому меню */
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1); /* тень под меню */
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease; /* плавное появление */
+  display: flex;                /* вертикальное расположение элементов */
+  flex-direction: column;
+  gap: 2px;                     /* небольшое расстояние между пунктами */
+  z-index: 999;                 /* поверх других элементов */
+}
+
+/* Когда пользователь наводит курсор на пункт с подменю */
+.main-nav li:hover > ul {
+  opacity: 1;                   /* показываем меню */
+  visibility: visible;
+  pointer-events: auto;         /* клики становятся активными */
+  transform: translateX(-50%) translateY(0); /* плавное поднятие вверх */
+}
+
+/* Ссылки внутри подменю */
+.main-nav li ul li a {
+  display: block;               /* каждая ссылка — отдельная строка */
+  color: #00ff7f;               /* зелёный текст */
+  background: #6a0dad;          /* фиолетовый фон кнопок подменю */
+  text-decoration: none;
+  padding: 12px 14px;            /* отступы внутри */
+  border-radius: 15px;
+  transition: all 0.25s ease;   /* плавный переход при наведении */
+  font-size: 19px;
+  font-weight: 600; /* чуть жирнее — для выразительности */
+}
+
+/* При наведении на пункт подменю */
+.main-nav li ul li a:hover {
+  background: #9158e2;          /* светло-фиолетовый фон */
+  color: #ffa500;               /* оранжевый текст */
+}
+
+/* Активное подменю (если нужно держать открытым вручную через класс) */
+.main-nav li.-submenu > ul {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* === АДАПТИВ (для мобильных экранов) === */
+@media (max-width: 768px) {
+  /* Основное меню превращается в вертикальный список */
+  .main-nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Подменю раскрываются внутри списка, не всплывают */
+  .main-nav li ul {
+    position: static;           /* возвращаем в обычный поток */
+    transform: none;            /* убираем сдвиг */
+    opacity: 1;                 /* всегда видимо */
+    visibility: visible;
+    background: transparent;    /* убираем фон */
+    box-shadow: none;           /* убираем тень */
+  }
+
+  /* Ссылки подменю в мобильной версии */
+  .main-nav li ul li a {
+    background: transparent;    /* без фона */
+    padding-left: 20px;         /* отступ для визуальной иерархии */
+  }
+}
+
+/* === Управление подменю через класс show-submenu (JS добавляет его) === */
+.main-nav li.show-submenu > ul {
+  opacity: 1;                     /* делаем видимым */
+  visibility: visible;
+  pointer-events: auto;           /* разрешаем клики */
+  transform: translateX(-50%) translateY(0); /* возвращаем в исходное положение */
+}
+
+/* === Плавный переход при открытии/закрытии === */
+.main-nav li ul {
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+}
+/* === ШАПКА конецццццццццццццццццццццц === */
+
+
+
+
+
+
+/* === ПОДВАЛ САЙТУ === */
+.site-footer {
+  background: linear-gradient(90deg, #000000cc, #6a0dad);
+  color: #00ff7f;
+  padding: 40px 0 20px;
+  text-align: center;
+  font-family: 'Philosopher', sans-serif;
+  box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.3);
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: left;
+}
+
+.footer-container h3 {
+  color: #ffa500;
+  margin-bottom: 10px;
+}
+
+.footer-container p, 
+.footer-container a {
+  color: #00ff7f;
+  font-size: 16px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-container a:hover {
+  color: #ffa500;
+}
+
+/* Навигация в подвале */
+.footer-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-nav li {
+  margin: 6px 0;
+}
+
+.footer-nav a {
+  font-weight: 600;
+}
+
+/* Разделительная линия */
+.footer-line {
+  margin: 30px auto 15px;
+  width: 90%;
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #9158e2, transparent);
+}
+
+/* Нижняя часть подвала */
+.footer-bottom {
+  font-size: 14px;
+  color: #00ff7f;
+  opacity: 0.9;
+}
+
+.footer-bottom p {
+  margin: 5px 0;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-left, .footer-center, .footer-right {
+    margin-bottom: 20px;
+  }
+}

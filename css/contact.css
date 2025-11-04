@@ -1,0 +1,342 @@
+
+/* === КОНТАКТИ === */
+.contacts-section {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #f7f0ff, #ffffff);
+}
+
+.contacts-section h2 {
+  color: #6a0dad;
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.contacts-section .subtitle {
+  font-size: 18px;
+  color: #777;
+  margin-bottom: 40px;
+}
+
+.contacts-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.contact-item {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(106,13,173,0.15);
+  width: 250px;
+  padding: 25px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0,255,127,0.3);
+}
+
+.contact-item .icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.social-icons {
+  margin-top: 40px;
+}
+
+.social {
+  font-size: 30px;
+  text-decoration: none;
+  margin: 0 10px;
+  transition: transform 0.3s ease;
+}
+
+.social:hover {
+  transform: scale(1.2);
+}
+
+
+/* === Соц. іконки — універсальний стиль === */
+.social-icons {
+  display: flex;
+  justify-content: center;       /* Вирівнювання по центру */
+  align-items: center;
+  gap: 15px;                     /* Відступи між іконками */
+  margin-top: 20px;
+  flex-wrap: wrap;               /* Щоб переносились на новий рядок при малих екранах */
+}
+
+.social-icons .social {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;                   /* Розмір кружка */
+  height: 50px;
+  border-radius: 50%;            /* Робить форму кола */
+  background-color: #ffffff;     /* Білий фон */
+  border: 2px solid #6a0dad;     /* Фіолетова рамка */
+  transition: all 0.3s ease;
+  overflow: hidden;              /* Щоб зображення не виходило за межі кружка */
+}
+
+.social-icons .social img {
+  width: 60%;                    /* Акуратно масштабуємо PNG */
+  height: 60%;
+  object-fit: contain;           /* Підганяє картинку під рамку */
+  transition: transform 0.3s ease;
+}
+
+/* === Іконки контактів (телефон, email, адреса) === */
+.contacts-grid .icon {
+  width: 60px;              /* розмір іконки */
+  height: 60px;
+  border-radius: 50%;       /* робимо круглу */
+  object-fit: cover;        /* обрізає картинку рівномірно */
+  background-color: #f5f0ff; /* легкий фіолетовий фон */
+  padding: 10px;            /* відступ всередині */
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1); /* легка тінь */
+  margin-bottom: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Анімація при наведенні */
+.contacts-grid .icon:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(106, 13, 173, 0.3);
+}
+
+/* Вирівнювання іконок та тексту */
+.contacts-grid .contact-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Трохи адаптації під телефон */
+@media (max-width: 768px) {
+  .contacts-grid .icon {
+    width: 50px;
+    height: 50px;
+    padding: 8px;
+  }
+
+  .contacts-grid h3 {
+    font-size: 16px;
+  }
+
+  .contacts-grid p {
+    font-size: 14px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* === БЛОК З КНОПКОЮ ТА КАРТИНКОЮ === */
+.map-preview-section {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f7f0ff, #ffffff);
+  padding: 80px 20px;
+}
+
+.map-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.map-text {
+  flex: 1;
+  color: #333;
+}
+
+.map-text h2 {
+  color: #6a0dad;
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.map-text p {
+  font-size: 18px;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.map-image {
+  flex: 1;
+  height: 400px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(106,13,173,0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.map-image:hover {
+  transform: scale(1.03);
+  box-shadow: 0 12px 35px rgba(0,255,127,0.35);
+}
+
+/* === МОДАЛЬНЕ ВІКНО ДЛЯ КАРТИ === */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal.visible {
+  display: flex;
+}
+
+.modal-inner.map-modal-inner {
+  width: 80%;
+  max-width: 1000px;
+  height: 70vh;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(106,13,173,0.5);
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: #6a0dad;
+  color: #fff;
+  border: none;
+  font-size: 24px;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.3s ease;
+}
+
+.modal-close:hover {
+  background: #00ff7f;
+  color: #111;
+}
+
+/* === АДАПТИВ === */
+@media (max-width: 768px) {
+  .map-content {
+    flex-direction: column;
+  }
+  .map-image {
+    width: 100%;
+    height: 300px;
+  }
+  .map-text {
+    text-align: center;
+  }
+}
+
+
+
+
+
+
+
+/* === ФОРМА === */
+.contact-form-section {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #ffffff, #f0e0ff);
+  text-align: center;
+}
+
+.contact-form-section h2 {
+  color: #6a0dad;
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 8px 25px rgba(106,13,173,0.2);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #6a0dad;
+  box-shadow: 0 0 8px rgba(106,13,173,0.3);
+}
+
+.btn {
+  background: #6a0dad;
+  color: #fff;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #00ff7f;
+  color: #2c2c2c;
+  transform: translateY(-3px);
+}
+
+/* Анімація появи */
+.fade-element {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-element.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

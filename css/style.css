@@ -1,0 +1,1003 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: #E0B0FF;
+  overflow-x: hidden; /* предотвращает горизонтальный скролл */
+  font-family: 'Philosopher', sans-serif;
+}
+/* Линия раздела hr */
+.section-line {
+  width: 80%;
+  margin: 0 auto;
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(106,13,173,0.2), rgba(106,13,173,0.8), rgba(106,13,173,0.2));
+  border-radius: 5px;
+}
+/* Линия раздела hr */
+
+
+/* Reveal: початковий стан і видимий стан */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  will-change: opacity, transform;
+}
+
+/* коли JS додає visible — елемент з'являється */
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+/* === МОДАЛЬНОЕ ОКНО === */
+
+/* затемнённый фон */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* затемнение */
+  display: none; /* по умолчанию скрыто */
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+/* само окно */
+.modal-window {
+  background: #f6edff;
+  border-radius: 20px;
+  padding: 30px 40px;
+  max-width: 600px;
+  color: #2d024a;
+  box-shadow: 0 8px 30px rgba(106, 13, 173, 0.3);
+  position: relative;
+  animation: slideUp 0.4s ease;
+}
+
+/* кнопка-крестик */
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 30px;
+  color: #6a0dad;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.close-modal:hover {
+  color: #ffa500;
+}
+
+/* анимации */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+/* === МОДАЛЬНОЕ ОКНО === */
+
+
+
+
+
+
+/* === ШАПКА!!!!!!!!!!!!!!!!!!!! === */
+/* Шапка сайта (верхнее фиксированное меню) */
+.site-header {
+  position: fixed;              /* фиксируем вверху страницы */
+  top: 0;                       /* позиция сверху */
+  left: 0;                      /* прижимаем к левому краю */
+  width: 100%;                  /* занимает всю ширину окна */
+  background: rgba(0,0,0,0.3);  /* тёмный полупрозрачный фон */
+
+  color: white;                 /* белый цвет текста */
+  z-index: 9999 ;                /* поверх всех элементов страницы */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25); /* лёгкая тень под шапкой */
+  transition: all 0.3s ease;    /* плавное изменение при скролле */
+  padding: 15px 0;              /* отступ сверху и снизу для высоты */
+}
+
+/* При прокрутке (добавляется класс scrolled через JS):
+   фон меняется на сплошной фиолетовый */
+.site-header.scrolled {
+	
+  background: #6a0dad;
+}
+
+/* Контейнер для выравнивания содержимого внутри шапки */
+.site-header .container {
+  max-width: 1300px;            /* ограничиваем максимальную ширину */
+  margin: 0 auto;               /* центрируем контейнер */
+  display: flex;                /* выравниваем элементы в строку */
+  justify-content: center;      /* размещаем меню по центру */
+  align-items: center;          /* выравниваем по вертикали */
+}
+
+/* === ГЛАВНОЕ МЕНЮ === */
+
+/* Список пунктов меню (верхний уровень) */
+.main-nav ul {
+
+  list-style: none;             /* убираем стандартные маркеры */
+  margin: 0;                    /* убираем внешние отступы */
+  padding: 0;                   /* убираем внутренние отступы */
+  display: flex;                /* делаем горизонтальное меню */
+  gap: 35px;                    /* расстояние между пунктами */
+}
+
+/* Каждый пункт меню (li) */
+.main-nav li {
+
+  position: relative;           /* нужно для позиционирования подменю */
+}
+
+/* Ссылки верхнего уровня (основные пункты меню) */
+.main-nav > ul > li > a {
+  display: inline-block;        /* делает ссылку блочным элементом */
+  color: #00ff7f;               /* зелёный цвет текста */
+  text-decoration: none;        /* убираем подчёркивание */
+  font-size: 18px;              /* размер шрифта */
+  padding: 8px 16px;            /* внутренние отступы для кнопки */
+  border-radius: 15px;           /* скруглённые углы */
+  background: rgba(0,0,0,0.5);  /* тёмный прозрачный фон */
+  transition: all 0.25s ease;   /* плавный переход при наведении */
+  font-size: 20px;
+  font-weight: 600; /* чуть жирнее — для выразительности */
+
+}
+
+/* При наведении на пункт меню */
+.main-nav > ul > li > a:hover {
+  color: #00ff7f;               /* меняем текст на оранжевый */
+  background: rgba(255,255,255,0.1); /* лёгкая подсветка фоном */
+}
+
+/* === ВЫПАДАЮЩЕЕ МЕНЮ (подменю) === */
+
+.main-nav li ul {
+  position: absolute;           /* выпадает поверх контента */
+  top: calc(100% + 3px);        /* чуть ниже основного пункта */
+  left: 50%;                    /* центрируем относительно родителя */
+  transform: translateX(-50%) translateY(8px); /* смещаем вниз */
+  background: rgba(0,0,0,0);  /* полупрозрачный тёмный фон */
+  border-radius: 15px;          /* скругляем углы блока подменю */
+  padding: 5px 0;               /* отступы внутри блока */
+  min-width: 180px;             /* минимальная ширина меню */
+  opacity: 0;                   /* изначально скрыто */
+  visibility: hidden;           /* убираем из потока для кликов */
+  pointer-events: none;         /* клики не проходят по скрытому меню */
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1); /* тень под меню */
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease; /* плавное появление */
+  display: flex;                /* вертикальное расположение элементов */
+  flex-direction: column;
+  gap: 2px;                     /* небольшое расстояние между пунктами */
+  z-index: 999;                 /* поверх других элементов */
+}
+
+/* Когда пользователь наводит курсор на пункт с подменю */
+.main-nav li:hover > ul {
+  opacity: 1;                   /* показываем меню */
+  visibility: visible;
+  pointer-events: auto;         /* клики становятся активными */
+  transform: translateX(-50%) translateY(0); /* плавное поднятие вверх */
+}
+
+/* Ссылки внутри подменю */
+.main-nav li ul li a {
+  display: block;               /* каждая ссылка — отдельная строка */
+  color: #00ff7f;               /* зелёный текст */
+  background: #6a0dad;          /* фиолетовый фон кнопок подменю */
+  text-decoration: none;
+  padding: 12px 14px;            /* отступы внутри */
+  border-radius: 15px;
+  transition: all 0.25s ease;   /* плавный переход при наведении */
+  font-size: 19px;
+  font-weight: 600; /* чуть жирнее — для выразительности */
+}
+
+/* При наведении на пункт подменю */
+.main-nav li ul li a:hover {
+  background: #9158e2;          /* светло-фиолетовый фон */
+  color: #ffa500;               /* оранжевый текст */
+}
+
+/* Активное подменю (если нужно держать открытым вручную через класс) */
+.main-nav li.-submenu > ul {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* === АДАПТИВ (для мобильных экранов) === */
+@media (max-width: 768px) {
+  /* Основное меню превращается в вертикальный список */
+  .main-nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Подменю раскрываются внутри списка, не всплывают */
+  .main-nav li ul {
+    position: static;           /* возвращаем в обычный поток */
+    transform: none;            /* убираем сдвиг */
+    opacity: 1;                 /* всегда видимо */
+    visibility: visible;
+    background: transparent;    /* убираем фон */
+    box-shadow: none;           /* убираем тень */
+  }
+
+  /* Ссылки подменю в мобильной версии */
+  .main-nav li ul li a {
+    background: transparent;    /* без фона */
+    padding-left: 20px;         /* отступ для визуальной иерархии */
+  }
+}
+
+/* === Управление подменю через класс show-submenu (JS добавляет его) === */
+.main-nav li.show-submenu > ul {
+  opacity: 1;                     /* делаем видимым */
+  visibility: visible;
+  pointer-events: auto;           /* разрешаем клики */
+  transform: translateX(-50%) translateY(0); /* возвращаем в исходное положение */
+}
+
+/* === Плавный переход при открытии/закрытии === */
+.main-nav li ul {
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+}
+/* === ШАПКА конецццццццццццццццццццццц === */
+
+
+
+
+
+
+/* === Главні ФОн єкрана!!!!!!!!!!! === */
+.LogoFon {
+  position: relative;                  /* чтобы можно было добавлять внутренние элементы */
+  width: 100%;                         /* на всю ширину окна */
+  height: 100vh;                       /* 100% высоты экрана браузера */
+  background-image: url("../img/fon_main.jpg"); /* путь к картинке */
+  background-size: cover;              /* растягивает картинку, чтобы она заполнила весь блок */
+  background-position: center;         /* центрируем картинку */
+  background-repeat: no-repeat;        /* не повторяем */
+  display: flex;                       /* выравнивание содержимого по центру */
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-top: 100px;                  /* отступ сверху, чтобы не перекрывалось меню */
+  box-sizing: border-box;
+  z-index: 1;                          /* ниже фиксированного меню */
+}
+/* === Главні ФОн єкрана!!!!!!!!!!! === */
+	
+
+
+
+
+
+
+/* === СЕКЦІЯ WELCOME !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1=== */
+.welcome {
+  width: 100%;                     /* на всю ширину окна */
+  height: 80vh;                    /* 80% высоты окна браузера */
+  display: flex;                   /* выравниваем содержимое по центру */
+  justify-content: center;
+  align-items: center;
+  background-color: #f7f0ff;       /* нежный фиолетовый фон секции   #E0B0FF   */
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Блок внутри секции */
+.welcome-box {
+  background-color: #DCD0FF;       /* светло-фиолетовый блок */
+  border-radius: 18px;             /* скруглённые углы */
+  box-shadow: 0 4px 25px rgba(139, 0, 255, 0.2); /* мягкая тень */
+  padding: 50px 60px;
+  width: 70%;                      /* ширина внутреннего блока */
+  max-width: 1000px;               /* ограничиваем максимальную ширину */
+  text-align: center;
+  position: relative;
+  border-left: 5px solid #6a0dad;  /* фиолетовая полоса слева */
+  border-bottom: 5px solid #6a0dad;
+  color: #2e004f;                  /* глубокий фиолетовый текст */
+  transition: all 0.4s ease;       /* плавный переход для всех изменений */
+}
+
+/* Заголовок */
+.welcome-box h2 {
+  font-size: 2em;
+  color: #5a0099;
+  margin-bottom: 20px;
+}
+
+/* Абзацы */
+.welcome-box p {
+  font-size: 1.1em;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* Кнопка */
+.welcome-btn {
+  display: inline-block;
+  margin-top: 25px;
+  background: #6a0dad;             /* фиолетовая кнопка */
+  color: #00ff7f;                  /* зелёный текст */
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 14px 40px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+/* При наведении */
+.welcome-btn:hover {
+  background: #9158e2;             /* светлее при наведении */
+  color: #ffa500;                  /* оранжевый текст */
+  transform: translateY(-2px);     /* лёгкое приподнятие */
+}
+/* === Эффект при наведении на блок "Ласкаво просимо" === */
+
+.welcome-box:hover {
+  transform: translateY(-10px);    /* поднимаем блок вверх на 10px */
+  box-shadow: 0 10px 30px rgba(106, 13, 173, 0.35); /* усиливаем тень */
+  border-left-width: 3px;          /* уменьшаем ширину фиолетовой полосы */
+  border-color: #9158e2;           /* делаем цвет чуть светлее при наведении */
+}
+
+/* === СЕКЦІЯ WELCOME !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1=== */
+
+
+
+
+
+/* === СЕКЦІЯ "НАШІ ПРОПОЗИЦІЇ" === */
+
+.offers {
+  background: #DCD0FF; /* мягкий светло-фиолетовый фон */
+  padding: 80px 0;
+  text-align: center;
+}
+
+
+/* Заголовок */
+.offers-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #5b0ea5;
+  margin-bottom: 50px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Контейнер с карточками */
+.offers-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Карточка предложения */
+.offer-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(106, 13, 173, 0.1);
+  padding: 30px 25px 50px;
+  width: 320px;
+  transition: all 0.3s ease;
+}
+
+/* Эффект при наведении */
+.offer-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(106, 13, 173, 0.25);
+}
+
+/* Заголовок карточки */
+.offer-card h3 {
+  color: #4b0082;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+/* Текст внутри карточки */
+.offer-card p {
+  font-size: 16px;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+/* Кнопка “Детальніше” в стиле прошлых */
+.btn-details {
+  background: #6a0dad;
+  color: #00ff7f;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-details:hover {
+  background: #9158e2;
+  color: #ffa500;
+  box-shadow: 0 5px 15px rgba(145, 88, 226, 0.4);
+}
+/* === СЕКЦІЯ "НАШІ ПРОПОЗИЦІЇ" === */
+
+
+
+
+
+/* === СЕКЦІЯ "НАШІ НОМЕРИ" === */
+
+.rooms {
+  background: #f7f0ff;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.rooms-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #5b0ea5;
+  margin-bottom: 60px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.rooms-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 колонки */
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left:100px;
+}
+
+/* Карточка номера */
+.room-card {
+
+  width: 100%;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(106, 13, 173, 0.1);
+  overflow: hidden;
+  width: 340px;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.room-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(106, 13, 173, 0.25);
+}
+
+/* Фото номера */
+.room-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+/* Описание карточки */
+.room-info {
+  padding: 25px 20px 35px;
+}
+
+.room-info h3 {
+  color: #4b0082;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.room-info p {
+  color: #333;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+/* Кнопка "Детальніше" */
+.btn-details {
+  background: #6a0dad;
+  color: #00ff7f;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-details:hover {
+  background: #9158e2;
+  color: #ffa500;
+  box-shadow: 0 5px 15px rgba(145, 88, 226, 0.4);
+}
+/* === СЕКЦІЯ "НАШІ НОМЕРИ" === */
+
+
+
+
+
+
+/* === СЕКЦІЯ "НАШІ ПОСЛУГИ" === */
+.services-section {
+  padding: 100px 0;
+  background-color: #DCD0FF;
+}
+
+/* Заголовок */
+.section-title {
+  text-align: center;
+  color: #5a009d;
+  font-size: 36px;       /* такой же размер как в других секциях */
+  font-weight: 700;
+  margin-bottom: 80px;   /* больше отступ снизу */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* === Один блок послуги === */
+.service-block {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto 80px auto;
+  background: #fff;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(60px);
+  position: relative;
+}
+
+/* При появлении */
+.service-block.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* При наведении */
+.service-block:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 25px rgba(106, 13, 173, 0.3);
+}
+
+/* Изображение */
+.service-image {
+  width: 50%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Текст */
+.service-content {
+  width: 50%;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.service-content h3 {
+  color: #5a009d;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.service-content p {
+  font-size: 18px;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+/* Вертикальная линия */
+.divider {
+  width: 2px;
+  background: linear-gradient(180deg, #6a0dad, #a45de3);
+  opacity: 0.6;
+}
+
+/* Кнопка */
+.btn-more {
+  display: inline-block;
+  background: linear-gradient(90deg, #6a0dad, #9a4de3);
+  color: white;
+  text-decoration: none;
+  padding: 12px 26px;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  align-self: flex-start;
+}
+
+.btn-more:hover {
+  background: linear-gradient(90deg, #9a4de3, #6a0dad);
+  transform: scale(1.05);
+}
+
+/* Блок с картинкой справа */
+.service-block.reverse {
+  flex-direction: row-reverse;
+}
+
+/* === Адаптив === */
+@media (max-width: 900px) {
+  .service-block,
+  .service-block.reverse {
+    flex-direction: column;
+  }
+
+  .service-image,
+  .service-content {
+    width: 100%;
+  }
+
+  .service-image {
+    height: 300px;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .service-content {
+    text-align: center;
+    padding: 30px 25px;
+  }
+}
+/* === КНОПКА "БАГАТО ІНШИХ ПОСЛУГ" === */
+.more-services {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.btn-large {
+  font-size: 18px;
+  padding: 14px 40px;
+  border-radius: 40px;
+  background: linear-gradient(90deg, #6a0dad, #9a4de3);
+  color: #00ff7f;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(106, 13, 173, 0.25);
+  transition: all 0.3s ease;
+}
+
+.btn-large:hover {
+  background: linear-gradient(90deg, #9a4de3, #6a0dad);
+  color: #ffa500;
+  transform: scale(1.07);
+  box-shadow: 0 10px 25px rgba(106, 13, 173, 0.4);
+}
+/* === СЕКЦІЯ "НАШІ ПОСЛУГИ" === */
+
+
+
+
+
+
+
+/* === СЕКЦІЯ "ВІДГУКИ ГОСТЕЙ" === */
+.reviews {
+  background: #f7f0ff;
+  padding: 100px 0;
+  text-align: center;
+}
+
+/* Заголовок */
+.reviews-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #5b0ea5;
+  margin-bottom: 60px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Контейнер */
+.reviews-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Карточка відгуку */
+.review-card {
+  background: #ffffff;
+  border-left: 6px solid #6a0dad; /* фіолетова лінія як у “Ласкаво просимо” */
+  border-radius: 20px;
+  padding: 25px 30px;
+  text-align: left;
+  box-shadow: 0 6px 15px rgba(106, 13, 173, 0.1);
+  transition: all 0.3s ease;
+}
+
+/* Ефект при наведенні */
+.review-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(106, 13, 173, 0.25);
+  border-left-width: 3px;
+  border-color: #9158e2;
+}
+
+/* Ім’я гостя */
+.review-card h3 {
+  font-size: 22px;
+  color: #4b0082;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* Текст відгуку */
+.review-card p {
+  color: #333;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* === Адаптив === */
+@media (max-width: 992px) {
+  .reviews-container {
+    grid-template-columns: repeat(2, 1fr); /* 2 колонки */
+  }
+}
+
+@media (max-width: 600px) {
+  .reviews-container {
+    grid-template-columns: 1fr; /* 1 колонка на телефоні */
+  }
+
+  .review-card {
+    text-align: center;
+  }
+}
+/* === СЕКЦІЯ "ВІДГУКИ ГОСТЕЙ" === */
+
+
+
+
+
+/* === СЕКЦІЯ "ДЯКУЄМО, ЩО ЗАВІТАЛИ ДО НАС!" === */
+.thankyou-section {
+  background: #DCD0FF;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+/* Заголовок */
+.thankyou-title {
+  color: #5a009d;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Основний текст */
+.thankyou-text {
+  max-width: 800px;
+  margin: 0 auto 40px;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #333;
+}
+
+/* Контактна інформація */
+.contact-info p {
+  margin: 6px 0;
+  font-size: 17px;
+  color: #4b0082;
+}
+
+/* Кнопка */
+.btn-contacts {
+  display: inline-block;
+  margin: 30px 0 50px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #6a0dad, #9a4de3);
+  color: #00ff7f;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 0 6px 18px rgba(106, 13, 173, 0.25);
+  transition: all 0.3s ease;
+}
+
+.btn-contacts:hover {
+  background: linear-gradient(90deg, #9a4de3, #6a0dad);
+  color: #ffa500;
+  transform: scale(1.07);
+}
+
+/* === ІКОНКИ СОЦМЕРЕЖ === */
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+/* Загальний стиль іконок */
+.social-icon {
+  width: 45px;
+  height: 45px;
+  display: inline-block;
+  border-radius: 50%;
+  background-color: #6a0dad;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover; /* картинка заполняет весь кружок */
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(106, 13, 173, 0.25);
+}
+
+
+.social-icon:hover {
+  background-color: #9158e2;
+  transform: scale(1.1);
+}
+
+/* Іконки соцмереж (можеш змінити шляхи на свої картинки) */
+.telegram { background-image: url('../img/icon/telegram.png'); }
+.facebook { background-image: url('../img/icon/facebook.png'); }
+.instagram { background-image: url('../img/icon/instagram.png'); }
+.viber { background-image: url('../img/icon/viber.png'); }
+.whatsapp { background-image: url('../img/icon/whatsap.png'); }
+
+/* === Адаптив === */
+@media (max-width: 600px) {
+  .thankyou-title {
+    font-size: 30px;
+  }
+  .thankyou-text {
+    font-size: 16px;
+  }
+  .social-links {
+    gap: 18px;
+  }
+  .social-icon {
+    width: 40px;
+    height: 40px;
+  }
+}
+/* === СЕКЦІЯ "ДЯКУЄМО, ЩО ЗАВІТАЛИ ДО НАС!" === */
+
+
+
+
+
+
+
+
+/* === ПОДВАЛ САЙТУ === */
+.site-footer {
+  background: linear-gradient(90deg, #000000cc, #6a0dad);
+  color: #00ff7f;
+  padding: 40px 0 20px;
+  text-align: center;
+  font-family: 'Philosopher', sans-serif;
+  box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.3);
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: left;
+}
+
+.footer-container h3 {
+  color: #ffa500;
+  margin-bottom: 10px;
+}
+
+.footer-container p, 
+.footer-container a {
+  color: #00ff7f;
+  font-size: 16px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-container a:hover {
+  color: #ffa500;
+}
+
+/* Навигация в подвале */
+.footer-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-nav li {
+  margin: 6px 0;
+}
+
+.footer-nav a {
+  font-weight: 600;
+}
+
+/* Разделительная линия */
+.footer-line {
+  margin: 30px auto 15px;
+  width: 90%;
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #9158e2, transparent);
+}
+
+/* Нижняя часть подвала */
+.footer-bottom {
+  font-size: 14px;
+  color: #00ff7f;
+  opacity: 0.9;
+}
+
+.footer-bottom p {
+  margin: 5px 0;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-left, .footer-center, .footer-right {
+    margin-bottom: 20px;
+  }
+}
+
+
+
+
